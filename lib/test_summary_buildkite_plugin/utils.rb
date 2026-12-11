@@ -14,7 +14,7 @@ module TestSummaryBuildkitePlugin
 
     def self.standalone_markdown(markdown)
       content = Kramdown::Document.new(markdown).to_html
-      HamlRender.render('standalone_layout', content: content)
+      HamlRender.render('standalone_layout', { content: content })
     end
   end
 end
