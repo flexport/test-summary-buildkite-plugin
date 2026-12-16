@@ -1,7 +1,7 @@
-FROM artifactory.flexport.io/docker/ruby:2.5.1-alpine
+FROM artifactory.flexport.io/docker/library/ruby:3.4.13-alpine
 
 # Fetch/install gems
-RUN mkdir -p /opt/gems
+RUN apk add --no-cache build-base && mkdir -p /opt/gems
 COPY Gemfile Gemfile.lock /opt/gems/
 WORKDIR /opt/gems
 RUN bundle install --deployment --without development

@@ -46,7 +46,7 @@ RSpec.describe TestSummaryBuildkitePlugin::Main do
           start_with(['annotate', '--context', 'test-summary-0', '--style', 'error'])
         ]
       )
-      expect(agent_artifact_commands).to include(include('artifact', 'upload', 'test-summary.html'))
+      expect(agent_artifact_commands).to include(include('artifact', 'upload', 'test-summary-0.html'))
     end
 
     context 'with custom style' do
